@@ -635,7 +635,8 @@ func executeOperations(opt *Options, ops []operation) (n int, err error) {
 					return n, err
 				}
 				pending = ""
-				journal, err = os.OpenFile(opt.LastOpDetailFile, os.O_WRONLY|os.O_APPEND, 0600)
+				// Open with O_WRONLY (not O_APPEND) so Truncate works on Windows too.
+				journal, err = os.OpenFile(opt.LastOpDetailFile, os.O_WRONLY, 0600)
 				if err != nil {
 					return n, err
 				}
